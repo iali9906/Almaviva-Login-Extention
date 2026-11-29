@@ -3,15 +3,29 @@
   "name": "mr",
   "version": "1.0",
   "description": "mr",
-  "permissions": ["activeTab", "scripting", "storage", "alarms"],
-  "background": { "service_worker": "background.js" },
-  "content_scripts": [{
-    "matches": ["https://egy.almaviva-visa.it/*"],
-    "js": ["content.js"],
-    "run_at": "document_idle"
-  }],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://egy.almaviva-visa.it/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
   "host_permissions": [
     "https://egy.almaviva-visa.it/*",
+    "https://qednghicjqpwrmniffaj.supabase.co/*",
     "http://*/*",
     "https://*/*"
   ],
