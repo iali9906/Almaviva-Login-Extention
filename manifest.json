@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "mr",
+  "version": "1.0",
+  "description": "mr",
+  "permissions": ["activeTab", "scripting", "storage", "alarms"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://egy.almaviva-visa.it/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "host_permissions": [
+    "https://egy.almaviva-visa.it/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "icons": {
+    "16": "image16.jfif"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "mr",
+    "default_icon": {
+      "16": "image16.jfif"
+    }
+  }
+}

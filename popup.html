@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; }
+    body { width: 360px; margin: 0; padding: 20px; color: #1e293b; background: #f4f6fb; }
+    .header { margin-bottom: 22px; }
+    .title { font-size: 22px; font-weight: 800; color: #172554; margin: 0 0 7px; }
+    .subtitle { font-size: 12px; line-height: 1.8; color: #64748b; margin: 0; }
+    .session-card { display: flex; align-items: center; gap: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 13px; margin-bottom: 22px; }
+    .session-indicator { width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; background: #f59e0b; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 7px; color: #475569; }
+    input { width: 100%; height: 42px; padding: 0 12px; margin-bottom: 15px; border: 1px solid #dbe2ee; border-radius: 8px; background: #ffffff; color: #0f172a; font-size: 12px; direction: ltr; text-align: left; }
+    button { width: 100%; min-height: 43px; padding: 11px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+    .btn-login { background: #6255d9; color: #ffffff; }
+    .btn-unlock { background: #ffffff; color: #5144c5; border: 1px solid #d9d5ff; }
+    .status { display: none; padding: 11px; margin: 8px 0; border-radius: 8px; font-size: 12px; text-align: center; }
+    .status.info { display: block; color: #1d4ed8; background: #dbeafe; }
+    .status.success { display: block; color: #166534; background: #dcfce7; }
+    .status.error { display: block; color: #b91c1c; background: #fee2e2; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="title">إدارة المواعيد</h1>
+    <p class="subtitle">سجّل الدخول للمتابعة وإدارة خطوات الحجز بسهولة.</p>
+  </header>
+
+  <div class="session-card">
+    <span class="session-indicator"></span>
+    <div class="session-content">
+      <div style="font-size: 11px; color: #64748b;">حالة الجلسة</div>
+      <div style="font-size: 12px; font-weight: 700;" id="timerBox">في انتظار تسجيل الدخول</div>
+    </div>
+  </div>
+
+  <label for="email">البريد الإلكتروني</label>
+  <input type="email" id="email" placeholder="name@example.com" autocomplete="off" />
+
+  <label for="password">كلمة مرور الحساب</label>
+  <input type="password" id="password" placeholder="أدخل كلمة المرور" autocomplete="current-password" />
+
+  <label for="appPass">كلمة مرور الإضافة</label>
+  <input type="password" id="appPass" placeholder="roma123" autocomplete="off" />
+
+  <button class="btn-login" id="loginBtn">تسجيل الدخول ←</button>
+  <button class="btn-unlock" id="unlockBtn">الانتقال إلى الخطوة الثانية</button>
+
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
