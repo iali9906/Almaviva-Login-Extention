@@ -16,6 +16,12 @@ async function _0xA3() {
 chrome.runtime.onInstalled.addListener(_0xA3);
 chrome.runtime.onStartup.addListener(_0xA3);
 
+// يرجّع true لو الـ refresh_token المخزّن اتغيّر عن اللي بدأنا بيه الطلب
+async function _0xStale(_used) {
+  const _c = await chrome.storage.local.get(['refresh_token']);
+  return _c.refresh_token !== _used;
+}
+
 // تجديد التوكن عبر Supabase مباشرة (refresh_token grant)
 async function _0xA4() {
   const _d = await chrome.storage.local.get(['refresh_token']);
@@ -31,12 +37,16 @@ async function _0xA4() {
       body: JSON.stringify({ refresh_token: _d.refresh_token })
     });
     if (_r.status === 400 || _r.status === 401 || _r.status === 403 || _r.status === 410) {
+      // لو العميل عمل لوجين جديد أثناء الطلب ده، منمسحش الجلسة الجديدة
+      if (await _0xStale(_d.refresh_token)) return;
       await chrome.storage.local.remove(['access_token', 'refresh_token', 'id_token', 'expires_at']);
       await _0xA2();
       return;
     }
     const _tk = await _r.json();
     if (!_r.ok || !_tk.access_token) return;
+    // جلسة أحدث اتكتبت أثناء الطلب: منستبدلهاش بتوكن قديم
+    if (await _0xStale(_d.refresh_token)) return;
     const _id = _tk.id_token || _tk.access_token;
     const _nw = Date.now(), _ex = _nw + (_tk.expires_in || 900) * 1000;
     await chrome.storage.local.set({
